@@ -55,8 +55,18 @@ function headers(): HeadersInit {
   return h;
 }
 
+const DISPLAY_NAMES: Record<string, string> = {
+  agendai: "Agendaí",
+  paletai: "Paletaí",
+  "herois-mcu": "Heróis",
+  "dex-lab": "Dex Lab",
+  ruins_of_aether: "Ruins of Aether",
+};
+
 /** "pokemon-permadeath_updates" → "Pokemon Permadeath Updates". */
 function prettify(name: string) {
+  const mapped = DISPLAY_NAMES[name.toLowerCase()];
+  if (mapped) return mapped;
   const small = new Set(["of", "the", "and", "de", "da", "do", "e", "a"]);
   return name
     .replace(/[-_]+/g, " ")
