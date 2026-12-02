@@ -14,7 +14,7 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: `${site.name} — estúdio de João Ryan`, template: `%s — ${site.name}` },
+  title: { default: site.name, template: `%s — ${site.name}` },
   description: site.description,
   alternates: { canonical: "/" },
   openGraph: {
