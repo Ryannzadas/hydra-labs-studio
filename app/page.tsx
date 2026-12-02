@@ -1,7 +1,7 @@
 import { ButtonLink } from "@/components/button";
 import { CopyButton } from "@/components/copy-button";
 import { Logo, LogoMark } from "@/components/logo";
-import { ProjectCard } from "@/components/project-card";
+import { ProjectGrid } from "@/components/project-grid";
 import { HudRing } from "@/components/hud-ring";
 import { Orb } from "@/components/orb";
 import { getProjects, githubProfileUrl } from "@/lib/github";
@@ -167,28 +167,7 @@ async function Projects() {
             .
           </EmptyState>
         ) : (
-          <div data-reveal className="app-window mt-12 overflow-hidden rounded-2xl shadow-[0_40px_100px_-40px_rgb(139_92_246/0.45)]">
-            <div className="flex items-center gap-4 border-b border-line bg-bg/60 px-4 py-3">
-              <span className="flex gap-1.5" aria-hidden="true">
-                <span className="size-2.5 rounded-full bg-[#ff5f57]/80" />
-                <span className="size-2.5 rounded-full bg-[#febc2e]/80" />
-                <span className="size-2.5 rounded-full bg-[#28c840]/80" />
-              </span>
-              <span className="truncate font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
-                hydra-labs / projetos
-              </span>
-              <span className="ml-auto shrink-0 rounded-md border border-line px-2 py-0.5 font-mono text-[11px] text-lilac">
-                {result.projects.length} {result.projects.length === 1 ? "projeto" : "projetos"}
-              </span>
-            </div>
-            <div className="grid gap-5 p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-3">
-              {result.projects.map((p, i) => (
-                <div key={p.id} data-reveal style={{ "--d": `${150 + (i % 3) * 90}ms` } as React.CSSProperties}>
-                  <ProjectCard project={p} />
-                </div>
-              ))}
-            </div>
-          </div>
+          <ProjectGrid projects={result.projects} />
         )}
       </div>
     </section>
