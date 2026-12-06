@@ -3,6 +3,7 @@ import { CopyButton } from "@/components/copy-button";
 import { Logo, LogoMark } from "@/components/logo";
 import { ProjectGrid } from "@/components/project-grid";
 import { HudRing } from "@/components/hud-ring";
+import { HeroShader } from "@/components/hero-shader";
 import { Orb } from "@/components/orb";
 import { getProjects, githubProfileUrl } from "@/lib/github";
 import { site, siteUrl } from "@/lib/site";
@@ -73,6 +74,7 @@ function Hero() {
         className="hero-blob bottom-[-20%] left-[-10%] size-[30rem] bg-deep/40 [animation-delay:-9s]"
         aria-hidden="true"
       />
+      <HeroShader className="pointer-events-none absolute inset-0 size-full" />
 
       <div className="relative mx-auto grid min-h-[calc(100dvh-4rem)] max-w-6xl items-center gap-6 px-4 pt-10 pb-24 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-10 lg:pt-6">
         <div className="order-2 lg:order-1">
