@@ -1,10 +1,11 @@
 import { ButtonLink } from "@/components/button";
 import { CopyButton } from "@/components/copy-button";
 import { Logo, LogoMark } from "@/components/logo";
-import { ProjectGrid } from "@/components/project-grid";
+import { ProjectReel } from "@/components/project-reel";
 import { HudRing } from "@/components/hud-ring";
 import { HeroShader } from "@/components/hero-shader";
 import { Orb } from "@/components/orb";
+import { escolherProjetos } from "@/lib/esteira";
 import { getProjects, githubProfileUrl } from "@/lib/github";
 import { site, siteUrl } from "@/lib/site";
 
@@ -142,16 +143,23 @@ function Hero() {
 
 async function Projects() {
   const result = await getProjects();
+  const cabecalho = (
+    <SectionTitle
+      eyebrow="Projetos"
+      title="O que já saiu do laboratório"
+      text="Atualizado sozinho a partir do GitHub: cada repositório marcado com o tópico hydra-labs aparece aqui."
+    />
+  );
+
+  if (result.status === "ok" && result.projects.length > 0) {
+    const { visiveis, sobra } = escolherProjetos(result.projects);
+    return <ProjectReel projects={visiveis} sobra={sobra} cabecalho={cabecalho} githubUrl={githubProfileUrl} />;
+  }
 
   return (
     <section id="projetos">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
-        <SectionTitle
-          eyebrow="Projetos"
-          title="O que já saiu do laboratório"
-          text="Atualizado sozinho a partir do GitHub: cada repositório marcado com o tópico hydra-labs aparece aqui."
-        />
-
+        {cabecalho}
         {result.status === "error" ? (
           <EmptyState>
             Não deu pra carregar os projetos do GitHub agora.{" "}
@@ -160,7 +168,7 @@ async function Projects() {
             </a>
             .
           </EmptyState>
-        ) : result.projects.length === 0 ? (
+        ) : (
           <EmptyState>
             Os primeiros projetos estão a caminho. Enquanto isso, dá uma olhada no{" "}
             <a href={githubProfileUrl} className="text-lilac underline underline-offset-4">
@@ -168,8 +176,6 @@ async function Projects() {
             </a>
             .
           </EmptyState>
-        ) : (
-          <ProjectGrid projects={result.projects} />
         )}
       </div>
     </section>

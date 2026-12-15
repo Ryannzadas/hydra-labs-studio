@@ -483,3 +483,20 @@ pre {
     transform: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Esteira de projetos (ScrollTide, esteira do SELENE)                 */
+/* ------------------------------------------------------------------ */
+/* A coluna do título cobre os cards que passam por baixo dela; o degradê fica só na borda. */
+.esteira-intro {
+  background: var(--color-bg);
+}
+.esteira-intro::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 100%;
+  width: 5rem;
+  background: linear-gradient(90deg, var(--color-bg), transparent);
+  pointer-events: none;
+}
