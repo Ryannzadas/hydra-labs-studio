@@ -78,7 +78,7 @@ function Hero() {
       <HeroShader className="pointer-events-none absolute inset-0 size-full" />
 
       <div className="relative mx-auto grid min-h-[calc(100dvh-4rem)] max-w-6xl items-center gap-6 px-4 pt-10 pb-24 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-10 lg:pt-6">
-        <div className="order-2 lg:order-1">
+        <div>
           <p className="rise mb-6 inline-flex items-center gap-2 rounded-md border border-line bg-surface/70 px-3 py-1.5 font-mono text-[11px] tracking-[0.14em] text-lilac uppercase">
             <span className="relative flex size-1.5" aria-hidden="true">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-violet opacity-70 motion-reduce:hidden" />
@@ -121,7 +121,7 @@ function Hero() {
           </div>
         </div>
 
-        <div className="rise relative order-1 mx-auto aspect-square w-full max-w-[min(100%,34rem)] [animation-delay:150ms] lg:order-2">
+        <div className="rise relative mx-auto aspect-square w-full max-w-[min(100%,34rem)] [animation-delay:150ms]">
           <HudRing className="absolute inset-0 size-full" />
           <Orb className="absolute inset-[9%] size-[82%]" />
           <LogoMark className="absolute top-1/2 left-1/2 size-[17%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_0_24px_rgb(139_92_246/0.7)]" />

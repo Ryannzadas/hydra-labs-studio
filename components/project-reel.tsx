@@ -297,11 +297,11 @@ function CardEsteira({ project }: { project: Project }) {
           <p className="line-clamp-2 text-sm leading-relaxed text-muted">{project.description}</p>
           <div className="flex gap-2 pt-1">
             {project.siteUrl && (
-              <ButtonLink href={project.siteUrl} target="_blank" rel="noopener noreferrer" size="sm" arrow="out" magnetic={false}>
+              <ButtonLink href={project.siteUrl} target="_blank" rel="noopener noreferrer" size="sm" arrow="out" magnetic={false} aria-label={`Abrir site do ${project.title}`}>
                 Abrir site
               </ButtonLink>
             )}
-            <ButtonLink href={project.repoUrl} target="_blank" rel="noopener noreferrer" size="sm" variant="outline" magnetic={false}>
+            <ButtonLink href={project.repoUrl} target="_blank" rel="noopener noreferrer" size="sm" variant="outline" magnetic={false} aria-label={`Código do ${project.title}`}>
               Código
             </ButtonLink>
           </div>

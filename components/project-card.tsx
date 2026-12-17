@@ -44,11 +44,11 @@ export function ProjectCard({ project }: { project: Project }) {
 
         <div className="relative z-10 mt-auto flex gap-2 pt-2">
           {project.siteUrl && (
-            <ButtonLink href={project.siteUrl} target="_blank" rel="noopener noreferrer" size="sm" arrow="out" magnetic={false}>
+            <ButtonLink href={project.siteUrl} target="_blank" rel="noopener noreferrer" size="sm" arrow="out" magnetic={false} aria-label={`Abrir site do ${project.title}`}>
               Abrir site
             </ButtonLink>
           )}
-          <ButtonLink href={project.repoUrl} target="_blank" rel="noopener noreferrer" size="sm" variant="outline" magnetic={false}>
+          <ButtonLink href={project.repoUrl} target="_blank" rel="noopener noreferrer" size="sm" variant="outline" magnetic={false} aria-label={`Código do ${project.title}`}>
             Código
           </ButtonLink>
         </div>
