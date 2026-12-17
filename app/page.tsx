@@ -79,11 +79,8 @@ function Hero() {
 
       <div className="relative mx-auto grid min-h-[calc(100dvh-4rem)] max-w-6xl items-center gap-6 px-4 pt-10 pb-24 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-10 lg:pt-6">
         <div>
-          <p className="rise mb-6 inline-flex items-center gap-2 rounded-md border border-line bg-surface/70 px-3 py-1.5 font-mono text-[11px] tracking-[0.14em] text-lilac uppercase">
-            <span className="relative flex size-1.5" aria-hidden="true">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-violet opacity-70 motion-reduce:hidden" />
-              <span className="relative inline-flex size-1.5 rounded-full bg-violet" />
-            </span>
+          <p className="rise mb-6 flex items-center gap-3 font-mono text-xs tracking-widest text-lilac uppercase">
+            <span className="h-px w-8 bg-violet" aria-hidden="true" />
             Estúdio independente de {site.owner}
           </p>
           <h1
@@ -185,7 +182,7 @@ async function Projects() {
 const principles = [
   {
     title: "Rápido",
-    text: "Página leve carrega na hora, até no 4G. Desempenho é parte do design.",
+    text: "Página leve, imagem no tamanho certo e nada carregado à toa. Desempenho é parte do design.",
   },
   {
     title: "Acessível",
@@ -235,20 +232,16 @@ function About() {
           </div>
         </div>
 
-        <ul className="grid gap-4 self-center">
+        <ul className="self-center border-b border-line">
           {principles.map((p, i) => (
             <li
               key={p.title}
               data-reveal
-              data-spotlight
               style={{ "--d": `${i * 110}ms` } as React.CSSProperties}
-              className="card principle spotlight flex gap-4 overflow-hidden rounded-2xl border border-line bg-surface p-5 [--spot-size:260px]"
+              className="grid gap-2 border-t border-line py-6 sm:grid-cols-[9rem_1fr] sm:gap-6"
             >
-              <span className="principle-num font-mono text-sm text-violet">0{i + 1}</span>
-              <div>
-                <h3 className="font-display font-semibold">{p.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted">{p.text}</p>
-              </div>
+              <h3 className="font-display text-xl font-semibold tracking-tight">{p.title}</h3>
+              <p className="leading-relaxed text-muted">{p.text}</p>
             </li>
           ))}
         </ul>
@@ -319,8 +312,8 @@ function Footer() {
       <div className="mx-auto max-w-6xl px-4 pt-16 pb-10 sm:px-6">
         <div data-reveal className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-end">
           <div>
-            <p className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Bora construir algo?</p>
-            <p className="mt-2 text-muted">Os projetos novos aparecem aqui assim que saem do forno.</p>
+            <p className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Acompanhe o que sai do laboratório</p>
+            <p className="mt-2 text-muted">Cada projeto novo aparece aqui e no GitHub assim que fica pronto.</p>
           </div>
           <ButtonLink href={githubProfileUrl} target="_blank" rel="noopener noreferrer" arrow="out">
             Seguir no GitHub

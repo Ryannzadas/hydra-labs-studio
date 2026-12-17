@@ -407,14 +407,6 @@ pre {
   box-shadow: 0 24px 60px -28px rgb(139 92 246 / 0.6);
 }
 
-.principle .principle-num {
-  transition: transform 0.5s var(--ease-spring), color 0.4s;
-}
-.principle:hover .principle-num {
-  transform: translateX(4px) scale(1.15);
-  color: var(--color-lilac);
-}
-
 /* ------------------------------------------------------------------ */
 /* Reveal ao rolar                                                     */
 /* ------------------------------------------------------------------ */
