@@ -100,7 +100,7 @@ hydra-labs-studio/
 │   ├── layout.tsx           # fontes (Gabarito e Figtree), Open Graph e tema antes da primeira pintura
 │   ├── not-found.tsx        # página 404
 │   └── page.tsx             # topo, projetos, sobre, selo e rodapé
-├── brand/                   # arquivos originais da primeira logo e vinhetas em vídeo
+├── brand/                   # primeira logo, primeiro selo e vinhetas em vídeo
 ├── components/
 │   ├── mascote.tsx          # o mascote e seus quatro humores
 │   ├── vida.tsx             # olhar, piscar, pular e reagir

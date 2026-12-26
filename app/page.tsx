@@ -152,7 +152,7 @@ function About() {
               sentido assinar com o mesmo nome: é o jeito de dizer que aquilo é meu.
             </p>
             <p>
-              Eu sou {site.owner}, estudante de Sistemas de Informação e desenvolvedor web.{" "}
+              Eu sou {site.owner}, formado em Sistemas de Informação e desenvolvedor web.{" "}
               <a href={site.portfolio} {...externo} className="link foco">
                 Meu portfólio
               </a>{" "}
@@ -170,7 +170,7 @@ function About() {
               data-play-on-view
               aria-label="Vinheta da Hydra Labs: a primeira logo se formando"
             />
-            <figcaption className="mt-3 text-sm text-muted">A primeira logo, que continua no selo dos projetos.</figcaption>
+            <figcaption className="mt-3 text-sm text-muted">A primeira logo da Hydra Labs, de antes do mascote.</figcaption>
           </figure>
         </div>
 
