@@ -60,7 +60,7 @@ function Hero() {
   return (
     <section id="topo" className="relative overflow-hidden">
       <div className="mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-5xl flex-col items-center px-4 pt-8 text-center sm:px-6 lg:pt-[5.5svh]">
-        <h1 className="font-display text-[2.6rem] leading-[1.02] font-bold tracking-[-0.02em] text-balance sm:text-6xl lg:text-[clamp(3.5rem,8.2svh,4.75rem)]">
+        <h1 className="font-display text-[2.6rem] leading-[1.02] font-bold tracking-[-0.02em] text-balance sm:text-[clamp(2.6rem,8.2svh,3.75rem)] lg:text-[clamp(3.5rem,8.2svh,4.75rem)]">
           Produtos web feitos com cuidado, do primeiro pixel ao deploy.
         </h1>
         <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted text-pretty">

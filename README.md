@@ -1,169 +1,167 @@
 <div align="center">
 
-<img src="./.github/readme/banner.webp" alt="Hydra Labs: estúdio independente de João Ryan" width="100%" />
+<img src="./.github/readme/capa.webp" alt="Hydra Labs: a casa dos projetos do João Ryan, com o mascote roxo saindo de uma colina" width="100%" />
 
 <p>
-  <a href="https://hydra-labs-studio.vercel.app"><img src="https://img.shields.io/badge/Entrar_no_estúdio-hydra--labs--studio.vercel.app-8b5cf6?style=for-the-badge&logo=vercel&logoColor=white" alt="Abrir o site da Hydra Labs" /></a>
+  <a href="https://hydra-labs-studio.vercel.app"><img src="https://img.shields.io/badge/Visitar_o_mascote-hydra--labs--studio.vercel.app-784aeb?style=for-the-badge&logo=vercel&logoColor=white" alt="Abrir o site da Hydra Labs" /></a>
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Next.js_16-09070f?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/Next.js_16-17121f?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
   <img src="https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" />
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Tailwind_v4-0F172A?style=flat-square&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS v4" />
-  <img src="https://img.shields.io/badge/Canvas_2D-3d0d91?style=flat-square&logo=html5&logoColor=c4b5fd" alt="Canvas 2D" />
-  <img src="https://img.shields.io/badge/GitHub_REST_API-120e1d?style=flat-square&logo=github&logoColor=ece8f6" alt="GitHub REST API" />
+  <img src="https://img.shields.io/badge/SVG_+_CSS-784aeb?style=flat-square&logo=svg&logoColor=white" alt="SVG e CSS" />
 </p>
+
+<h3>Manual de cuidados do mascote</h3>
 
 </div>
 
----
+## Carteirinha
 
-## O estúdio
-
-A **Hydra Labs** é a casa dos projetos web de [João Ryan](https://github.com/Ryannzadas): sites, ferramentas e experimentos publicados sob uma mesma identidade visual. Em vez de uma lista estática que envelhece a cada repositório novo, o site funciona como um **painel conectado ao GitHub** — basta marcar um projeto público com o tópico `hydra-labs` para ele entrar na vitrine, puxando capa, descrição, tecnologias, link do deploy e código-fonte.
-
-Este repositório também guarda os **arquivos originais da marca** (logos em vetor e vinhetas em vídeo) e hospeda o **selo oficial** que assina o rodapé dos projetos do estúdio.
-
----
-
-## Painel de operações
-
-<table>
-  <tr>
-    <td width="58%"><img src="./.github/readme/01-hero.webp" alt="Hero da Hydra Labs com o anel HUD e a esfera 3D" width="100%" /></td>
-    <td valign="middle">
-      <sub><code>MÓDULO 01 · #topo</code></sub>
-      <h3>Núcleo e telemetria</h3>
-      A abertura combina tipografia em cascata (<code>Space Grotesk</code> + <code>Geist</code>), botões com atração magnética ao cursor e o <b>núcleo do HUD</b>: um anel técnico em SVG envolvendo uma esfera 3D de partículas em Canvas 2D com o símbolo <b>H</b> no centro.<br /><br />
-      Um feixe radial roxo acompanha o ponteiro pelo fundo quadriculado.
-    </td>
-  </tr>
-  <tr>
-    <td valign="middle">
-      <sub><code>MÓDULO 02 · #projetos</code></sub>
-      <h3>Vitrine ligada ao GitHub</h3>
-      Uma janela de sistema (<code>hydra-labs / projetos</code>) exibe os projetos que saíram do laboratório. A lista vem direto da API do GitHub e revalida a cada hora.<br /><br />
-      Cada card mostra a capa (<code>preview.png</code> do repositório ou o símbolo da Hydra), descrição, até quatro tags de tecnologia e atalhos para <b>Abrir site</b> e <b>Código</b>.
-    </td>
-    <td width="58%"><img src="./.github/readme/02-projetos.webp" alt="Janela de projetos sincronizada com o GitHub" width="100%" /></td>
-  </tr>
-  <tr>
-    <td width="58%"><img src="./.github/readme/03-sobre.webp" alt="Seção Sobre com vinheta da marca e princípios" width="100%" /></td>
-    <td valign="middle">
-      <sub><code>MÓDULO 03 · #sobre</code></sub>
-      <h3>Origem, vinheta e princípios</h3>
-      Conta de onde veio o nome <b>Hydra</b>, aponta para o <a href="https://joao-ryan.vercel.app">portfólio pessoal</a> e toca a vinheta oficial da logo se formando assim que o quadro entra na tela.<br /><br />
-      Ao lado, os três compromissos de cada entrega: <b>01 Rápido</b>, <b>02 Acessível</b> e <b>03 Detalhista</b>.
-    </td>
-  </tr>
-  <tr>
-    <td valign="middle">
-      <sub><code>MÓDULO 04 · #selo</code></sub>
-      <h3>Central do selo oficial</h3>
-      O selo <i>"Desenvolvido por Hydra Labs"</i> em duas versões — para fundo escuro e para fundo claro — com prévia em tamanho real e botão para copiar o HTML pronto.<br /><br />
-      Como os SVGs são servidos pelo próprio domínio do estúdio, qualquer projeto pode referenciá-los direto pela URL ou pelo pacote local.
-    </td>
-    <td width="58%"><img src="./.github/readme/04-selo.webp" alt="Seção do selo Desenvolvido por Hydra Labs" width="100%" /></td>
-  </tr>
-</table>
-
----
-
-## Subsistemas do HUD
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <b>Anel técnico + esfera de Fibonacci</b><br />
-      120 marcações polares, 4 arcos roxos e legenda orbital em SVG ao redor de 2.300 pontos projetados em 3D no Canvas 2D.<br /><br />
-      <img src="./.github/readme/05-nucleo-hud.webp" alt="Detalhe do anel HUD e da esfera de partículas" width="100%" />
-    </td>
-    <td width="50%" valign="top">
-      <b>Cards com holofote por cursor</b><br />
-      Cada card rastreia <code>--mx</code> e <code>--my</code> para acender uma borda radial roxa sob o mouse e elevar o projeto em foco.<br /><br />
-      <img src="./.github/readme/06-janela-cards.webp" alt="Detalhe da janela de projetos com efeito spotlight" width="100%" />
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <b>Arquivos mestres da marca</b><br />
-      A pasta <code>brand/</code> reúne os vetores originais (escuro, claro e ícone) e quatro versões em vídeo (<code>mp4</code>) da vinheta oficial.<br /><br />
-      <img src="./.github/readme/07-marca.webp" alt="Logos em SVG e vinhetas em vídeo da Hydra Labs" width="100%" />
-    </td>
-    <td width="50%" valign="top">
-      <b>Cópia rápida do selo</b><br />
-      Um clique em <b>Copiar código</b> envia o snippet HTML para a área de transferência e confirma a ação na hora (<code>Copiado!</code>).<br /><br />
-      <img src="./.github/readme/08-selo-copiado.webp" alt="Cartões do selo com confirmação de cópia" width="100%" />
-    </td>
-  </tr>
-</table>
-
-### Telemetria móvel
-
-No celular, o cabeçalho enxuga os links de âncora, o núcleo do HUD assume o topo da leitura e a esfera 3D reduz automaticamente a malha de **2.300 para 1.280 partículas** (900 na esfera + 380 no anel equatorial) para manter a rotação leve. Quem navega com `prefers-reduced-motion: reduce` recebe a esfera renderizada em quadro único estático e todas as seções abertas sem transições forçadas.
-
-<p align="center"><img src="./.github/readme/09-celular.webp" alt="Hydra Labs no celular" width="90%" /></p>
-
----
-
-## Engenharia do estúdio
-
-| Subsistema | Como funciona |
+| | |
 |---|---|
-| **Sincronização com o GitHub** | `lib/github.ts` consulta `users/Ryannzadas/repos?per_page=100&sort=pushed`, filtra repositórios públicos não arquivados com o tópico `hydra-labs`, limpa tópicos internos (`hydra-labs`, `portfolio`), formata o título (`prettify`) e ordena pelo `pushed_at` mais recente. |
-| **Detecção de capa (`preview.png`)** | Para cada repositório filtrado, o servidor faz uma requisição `HEAD` para `raw.githubusercontent.com/.../preview.png` no branch padrão. Se existir, usa a imagem otimizada pelo `next/image`; se não, exibe o símbolo da Hydra sobre fundo iluminado. |
-| **Cache de servidor (`use cache`)** | Usa a diretiva `"use cache"` do Next.js 16 com `cacheTag("github")` e `cacheLife("hours")` quando a resposta da API é válida, ou `cacheLife("minutes")` em caso de falha, evitando estourar o limite da API sem token. |
-| **Esfera 3D (`Orb`)** | Canvas 2D puro sem WebGL nem bibliotecas externas: distribui pontos numa esfera de Fibonacci com uma faixa equatorial inclinada (`bandTilt`), aplica rotação 3D + perspectiva (`2.6 / (2.6 + z)`) e interpola cor e tamanho pela profundidade. Um `IntersectionObserver` e o evento `visibilitychange` pausam o `requestAnimationFrame` quando o canvas não está visível. |
-| **Anel técnico (`HudRing`)** | SVG puro com arcos calculados por trigonometria (`M ... A ...`), marcações a cada 3° e texto circulando num `<textPath>` em rotação reversa via CSS keyframes. |
-| **Efeitos globais (`Effects`)** | Um único componente client-side gerencia a entrada por rolagem (`[data-reveal]`), as coordenadas do cursor para o holofote (`[data-spotlight]`), a reprodução automática da vinheta ao entrar em 50% da área visível (`video[data-play-on-view]`) e o estado `data-scrolled` do cabeçalho. |
-| **Atração magnética (`Magnetic`)** | Calcula o deslocamento do ponteiro em relação ao centro do botão (`strength = 0.3`) usando `translate3d` e devolve o elemento ao eixo com curva de mola (`cubic-bezier(0.34, 1.56, 0.64, 1)`). Desativa sozinho em telas de toque. |
+| **Nome** | Hydra Labs |
+| **Espécie** | Hidra de três pontas, roxa e simpática |
+| **Tutor** | [João Ryan](https://github.com/Ryannzadas) |
+| **Criado por** | João e Celeste |
+| **Trabalho** | Receber quem chega e mostrar os sites, ferramentas e experimentos do estúdio |
+| **Feito de** | SVG e CSS, sem vídeo e sem biblioteca de animação |
 
----
+O site é a casa de todos os projetos web da Hydra Labs. A vitrine conversa com o GitHub: um repositório público marcado com o tópico `hydra-labs` aparece sozinho, com capa, descrição e links. Este repositório também guarda os arquivos da marca e hospeda o selo que assina o rodapé dos projetos.
 
-## Planta da bancada
+## Os quatro humores
+
+Ele não fica rodando em loop. Cada cara responde a alguma coisa que aconteceu de verdade.
+
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="./public/brand/mascote/mascote-neutro.svg" alt="Mascote neutro" width="130" /><br /><b>Neutro</b><br />Em repouso. Pisca de vez em quando e acompanha o cursor com os olhos.</td>
+    <td align="center" width="25%"><img src="./public/brand/mascote/mascote-pensando.svg" alt="Mascote pensando" width="130" /><br /><b>Pensando</b><br />Uma capa está carregando, o GitHub não respondeu ou a página não existe.</td>
+    <td align="center" width="25%"><img src="./public/brand/mascote/mascote-piscadela.svg" alt="Mascote piscadela" width="130" /><br /><b>Piscadela</b><br />O código do selo foi copiado, ou você está indo conhecer o João.</td>
+    <td align="center" width="25%"><img src="./public/brand/mascote/mascote-feliz.svg" alt="Mascote feliz" width="130" /><br /><b>Feliz</b><br />Você vai ver os projetos, chegou ao último da fila ou clicou nele.</td>
+  </tr>
+</table>
+
+## Um passeio pela casa
+
+As imagens abaixo acompanham o tema do seu GitHub, claro ou escuro.
+
+**1. Chegue e diga oi.** Mexa o mouse para ele olhar, clique para ele pular. O botão com dois olhinhos troca o tema: de olhos abertos é dia, fechados é noite.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./.github/readme/casa-topo-escuro.webp" /><img src="./.github/readme/casa-topo-claro.webp" alt="Topo do site com o mascote saindo da colina roxa" width="100%" /></picture>
+
+**2. Role a esteira de projetos.** No computador, os projetos passam de lado conforme a rolagem e um mini mascote marca o caminho. No tema escuro, o fundo vai anoitecendo. No celular vira uma lista simples.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./.github/readme/casa-projetos-escuro.webp" /><img src="./.github/readme/casa-projetos-claro.webp" alt="Esteira de projetos com o mini mascote marcando a posição" width="100%" /></picture>
+
+**3. Descubra de onde veio o nome.** A história do nick, a vinheta da primeira logo e os três princípios. O mascote muda de cara em cada um.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./.github/readme/casa-sobre-escuro.webp" /><img src="./.github/readme/casa-sobre-claro.webp" alt="Seção Por que Hydra com o mascote e os princípios" width="100%" /></picture>
+
+**4. Leve o selo.** Escolha a versão para fundo claro ou escuro e copie o código. Se a cópia funcionar, ele pisca. Se o navegador recusar, ele avisa.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./.github/readme/casa-selo-escuro.webp" /><img src="./.github/readme/casa-selo-claro.webp" alt="Seção do selo com o código copiado" width="100%" /></picture>
+
+**5. Cabe no bolso.**
+
+<p align="center"><img src="./.github/readme/bolso.webp" alt="Quatro telas do site no celular, nos temas claro e escuro" width="100%" /></p>
+
+## O que ele come
+
+Repositórios públicos de [@Ryannzadas](https://github.com/Ryannzadas). Para colocar um projeto no prato:
+
+1. **Tópico (obrigatório):** adicione `hydra-labs` nos *Topics* do repositório.
+2. **Capa:** coloque um `preview.png` na raiz do branch padrão. Sem ele, o mascote ocupa o lugar.
+3. **Botão "Abrir site":** preencha o campo *Website* do repositório.
+4. **Texto:** a descrição do repositório vira o resumo do card, junto com a linguagem principal e a data da última atualização.
+
+A lista é refeita a cada hora. A esteira mostra os 8 projetos mais recentes e leva ao GitHub para ver o resto.
+
+## Truques que ele sabe
+
+| Truque | Como funciona |
+|---|---|
+| **Trocar de cara** | `components/mascote.tsx` desenha todas as expressões num SVG só. O atributo `data-humor` escolhe qual aparece, por CSS. |
+| **Olhar, piscar e pular** | `components/vida.tsx` cuida de todos os mascotes da página num lugar só. Só mexe nos que estão na tela, e o intervalo do piscar é sorteado. |
+| **Reagir a qualquer elemento** | Basta escrever `data-reage="heroi:feliz"` num link. Vale para mouse, toque e teclado. |
+| **Buscar projetos** | `lib/github.ts` consulta a API do GitHub no servidor, filtra pelo tópico, procura o `preview.png` e guarda em cache por uma hora (por minutos, se der erro). |
+| **Puxar a esteira** | `lib/esteira.ts` tem só a matemática, com testes. `components/project-reel.tsx` aplica o resultado na tela, um quadro por vez, e segue o foco do teclado. |
+| **Ficar quieto** | Com `prefers-reduced-motion`, ele não pisca, não segue e não pula. As expressões ainda trocam. |
+
+## A casinha por dentro
 
 ```text
-hydra-labs/
+hydra-labs-studio/
 ├── app/
-│   ├── globals.css          # tokens do tema (@theme), animações do HUD, spotlight, cards e reduced-motion
-│   ├── icon.svg             # favicon em vetor com o símbolo H
-│   ├── layout.tsx           # fontes (Geist, Geist Mono, Space Grotesk), Open Graph e <Effects />
-│   └── page.tsx             # seções: Header, Hero, Projects, About, Badge e Footer
-├── brand/                   # arquivos originais da marca (SVGs claro/escuro/ícone e 4 vinhetas .mp4)
+│   ├── globals.css          # cores tiradas do mascote, temas claro e escuro, botões e expressões
+│   ├── icon.svg             # ícone da aba, com o rosto simplificado para caber em 16 px
+│   ├── layout.tsx           # fontes (Gabarito e Figtree), Open Graph e tema antes da primeira pintura
+│   ├── not-found.tsx        # página 404
+│   └── page.tsx             # topo, projetos, sobre, selo e rodapé
+├── brand/                   # arquivos originais da primeira logo e vinhetas em vídeo
 ├── components/
-│   ├── button.tsx           # botões com seta animada e suporte opcional ao wrapper magnético
-│   ├── copy-button.tsx      # botão "Copiar código" com feedback "Copiado!"
-│   ├── effects.tsx          # IntersectionObservers (reveal e vídeo), spotlight de mouse e scroll state
-│   ├── hud-ring.tsx         # anel técnico em SVG com arcos, 120 ticks e texto orbital
-│   ├── logo.tsx             # Logo completa e LogoMark em SVG inline
-│   ├── magnetic.tsx         # microinteração magnética para cursores de mouse
-│   ├── orb.tsx              # esfera 3D de partículas em Canvas 2D
-│   └── project-card.tsx     # card da vitrine com capa ou fallback, tags e ações
+│   ├── mascote.tsx          # o mascote e seus quatro humores
+│   ├── vida.tsx             # olhar, piscar, pular e reagir
+│   ├── capa.tsx             # capa do projeto, com estados de carregamento e falha
+│   ├── project-reel.tsx     # esteira (computador) e lista (celular)
+│   ├── project-card.tsx     # card de projeto
+│   ├── copy-button.tsx      # copiar o código do selo
+│   ├── tema.tsx             # botão de tema claro e escuro
+│   ├── button.tsx           # botões em pílula
+│   └── logo.tsx             # mascote e nome
 ├── lib/
-│   ├── github.ts            # busca, filtro por tópico hydra-labs, checagem de preview.png e cache
-│   └── site.ts              # metadados do estúdio e resolução automática da URL pública
+│   ├── esteira.ts           # matemática da esteira, com testes ao lado
+│   ├── github.ts            # projetos vindos do GitHub
+│   └── site.ts              # nome, descrição e endereço público
 └── public/
-    ├── brand/               # ativos públicos servidos pelo site (logos, vinheta dark e poster)
-    └── selo/                # SVGs oficiais do selo "Desenvolvido por Hydra Labs" (claro e escuro)
+    ├── brand/               # primeira logo, vinheta e a pasta mascote/ com os SVGs prontos
+    └── selo/                # selo "Desenvolvido por Hydra Labs", claro e escuro
 ```
 
----
+## Levar para casa
 
-## Colocar um projeto na vitrine
+Você precisa do Node.js 20.9 ou mais novo.
 
-Todo repositório público de [@Ryannzadas](https://github.com/Ryannzadas) com o tópico **`hydra-labs`** entra automaticamente na seção **Projetos** (o cache atualiza a cada 1 hora):
+1. Clone o projeto e instale as dependências:
 
-1. **Tópico obrigatório:** adicione `hydra-labs` nos *Topics* do repositório no GitHub.
-2. **Capa do card (opcional):** coloque um arquivo `preview.png` na raiz do branch padrão (`main` ou `master`). Sem ele, o card usa o ícone da Hydra Labs.
-3. **Botão "Abrir site" (opcional):** preencha o campo *Website* nas configurações do repositório com a URL do deploy.
-4. **Descrição e tecnologias:** a descrição do repositório vira o resumo do card, e a linguagem principal + até quatro tópicos (exceto `hydra-labs` e `portfolio`) viram as pílulas de tecnologia.
+   ```bash
+   git clone https://github.com/Ryannzadas/hydra-labs-studio.git
+   cd hydra-labs-studio
+   npm install
+   ```
+
+2. Rode e abra `http://localhost:3000`:
+
+   ```bash
+   npm run dev
+   ```
+
+3. Antes de enviar uma mudança, confira:
+
+   ```bash
+   npm test
+   npm run lint
+   npm run build
+   ```
 
 <details>
-<summary><b>Usar o selo "Desenvolvido por Hydra Labs" em outro README</b></summary>
+<summary><b>Variáveis de ambiente, todas opcionais</b> (<code>.env.local</code>)</summary>
 <br />
 
-Copie os SVGs de `public/selo/` para o projeto (ou aponte para `https://hydra-labs-studio.vercel.app/selo/...`) e use `<picture>` para alternar entre o tema escuro e o claro do GitHub:
+| Variável | Para quê |
+|---|---|
+| `GITHUB_TOKEN` | Sobe o limite da API do GitHub de 60 para 5.000 consultas por hora. Não precisa de nenhuma permissão especial. |
+| `NEXT_PUBLIC_SITE_URL` | Endereço público usado nos metadados e no código do selo. Na Vercel é detectado sozinho; localmente vale `http://localhost:3000`. |
+
+</details>
+
+<details>
+<summary><b>Usar o selo em outro README</b></summary>
+<br />
+
+Copie os SVGs de `public/selo/` para o projeto e troque entre claro e escuro com `<picture>`:
 
 ```html
 <a href="https://hydra-labs-studio.vercel.app">
@@ -176,56 +174,15 @@ Copie os SVGs de `public/selo/` para o projeto (ou aponte para `https://hydra-la
 
 </details>
 
----
+## Quem inspirou
 
-## Subir o estúdio localmente
-
-**1. Pré-requisitos:** Node.js 20 ou mais novo, com npm.
-
-**2. Clonar e instalar**
-
-```bash
-git clone https://github.com/Ryannzadas/hydra-labs-studio.git
-cd hydra-labs-studio
-npm install
-```
-
-**3. Rodar em desenvolvimento**
-
-```bash
-npm run dev        # http://localhost:3000
-```
-
-**4. Conferir lint e build de produção**
-
-```bash
-npm run lint
-npm run build
-```
-
-<details>
-<summary><b>Variáveis de ambiente opcionais</b> (<code>.env.local</code>)</summary>
-<br />
-
-O site funciona sem nenhuma variável configurada. Se quiser evitar o limite anônimo da API do GitHub durante o desenvolvimento, crie um `.env.local` baseado no `.env.example`:
-
-| Variável | Para quê |
-|---|---|
-| `GITHUB_TOKEN` | Token pessoal do GitHub (sem escopos especiais para repositórios públicos). Sobe o limite da API de **60 para 5.000 requisições/hora**. |
-| `NEXT_PUBLIC_SITE_URL` | URL pública usada nos metadados e no snippet do selo. Na Vercel é detectada sozinha via `VERCEL_PROJECT_PRODUCTION_URL`; localmente assume `http://localhost:3000`. |
-
-</details>
-
----
-
-## Referências de design
-
-- [animejs.com](https://animejs.com/): o anel técnico do hero (`components/hud-ring.tsx`), com marcações de escala girando devagar, arcos traçados na entrada e legenda correndo na borda.
-- [motion.dev](https://motion.dev/): a esfera 3D de partículas com anel equatorial girando no núcleo do HUD (`components/orb.tsx`).
-
----
+- [Cue Design](https://github.com/madewithcue/cuedesign): a ideia de um personagem com expressões por estado, vista no Thinking Bot. O desenho e o código daqui são próprios.
+- [transitions.dev](https://transitions.dev): a interface limpa com botões em pílula.
+- [HorizonX](https://horizonx.so): o título central com a imagem subindo por baixo.
+- [ScrollTide](https://github.com/scrolltide/ai-studio-skill): o padrão da esteira presa à rolagem.
 
 <div align="center">
+<br />
 
 <a href="https://hydra-labs-studio.vercel.app">
   <picture>

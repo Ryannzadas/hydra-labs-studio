@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Não anuncia a tecnologia do servidor (X-Powered-By).
+  poweredByHeader: false,
   // Projetos do GitHub ficam no "static shell" e revalidam via `use cache` + cacheLife.
   cacheComponents: true,
   partialPrefetching: true,
