@@ -1,16 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
-import { Effects } from "@/components/effects";
+import { Figtree, Gabarito } from "next/font/google";
+import { scriptTema } from "@/components/tema";
+import { Vida } from "@/components/vida";
 import { site, siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
+const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin"] });
+const gabarito = Gabarito({ variable: "--font-gabarito", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -24,22 +20,29 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: site.name,
     description: site.description,
-    images: [{ url: "/brand/intro-dark-poster.jpg", width: 1280, height: 720, alt: "Logo da Hydra Labs" }],
+    images: [{ url: "/brand/mascote/capa-social.png", width: 1200, height: 630, alt: "Mascote e nome da Hydra Labs" }],
   },
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#09070f" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8f6ff" },
+    { media: "(prefers-color-scheme: dark)", color: "#120d1c" },
+  ],
+};
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable}`}>
+    // O script do tema escreve data-tema antes da hidratação.
+    <html lang="pt-BR" className={`${figtree.variable} ${gabarito.variable}`} suppressHydrationWarning>
       <body className="min-h-dvh">
+        <script dangerouslySetInnerHTML={{ __html: scriptTema }} />
         <noscript>
-          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+          <style>{".botao-tema{display:none!important}"}</style>
         </noscript>
         {children}
-        <Effects />
+        <Vida />
       </body>
     </html>
   );

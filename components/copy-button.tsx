@@ -1,28 +1,44 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Mascote, type Humor } from "./mascote";
 
-export function CopyButton({ text, label = "Copiar" }: { text: string; label?: string }) {
-  const [copied, setCopied] = useState(false);
+type Estado = "parado" | "copiado" | "falhou";
+const HUMOR: Record<Estado, Humor> = { parado: "neutro", copiado: "piscadela", falhou: "pensando" };
 
-  async function copy() {
+/** O mascote do botão pisca quando o código foi mesmo copiado e estranha quando o navegador recusa. */
+export function CopyButton({ text, para }: { text: string; para: string }) {
+  const [estado, setEstado] = useState<Estado>("parado");
+  const prazo = useRef<number>(undefined);
+  useEffect(() => () => window.clearTimeout(prazo.current), []);
+
+  async function copiar() {
+    let novo: Estado = "copiado";
     try {
       await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Sem permissão de área de transferência: o código continua visível para copiar à mão.
+      novo = "falhou";
     }
+    setEstado(novo);
+    window.clearTimeout(prazo.current);
+    prazo.current = window.setTimeout(() => setEstado("parado"), 2400);
   }
 
   return (
-    <button
-      type="button"
-      onClick={copy}
-      className="rounded-full border border-line bg-surface-2 px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-violet hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
-      aria-live="polite"
-    >
-      {copied ? "Copiado!" : label}
-    </button>
+    <>
+      <button
+        type="button"
+        onClick={copiar}
+        className="btn btn-leve btn-sm foco"
+        aria-label={`Copiar código do selo ${para}`}
+      >
+        <Mascote humor={HUMOR[estado]} mini className="w-7" />
+        {estado === "parado" ? "Copiar código" : estado === "copiado" ? "Copiado!" : "Copie à mão"}
+      </button>
+      <span role="status" className="sr-only">
+        {estado === "copiado" && "Código copiado."}
+        {estado === "falhou" && "O navegador não deixou copiar. Selecione o código e copie à mão."}
+      </span>
+    </>
   );
 }

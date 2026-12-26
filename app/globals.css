@@ -1,494 +1,437 @@
 @import "tailwindcss";
 
+/* Tudo sai do mascote: roxo do corpo, creme dos olhos e o quase preto do traço. */
 @theme {
-  --color-bg: #09070f;
-  --color-surface: #120e1d;
-  --color-surface-2: #1a1428;
-  --color-line: #261e3a;
-  --color-ink: #ece8f6;
-  --color-muted: #9d95b3;
-  --color-violet: #8b5cf6;
-  --color-lilac: #c4b5fd;
-  --color-deep: #3d0d91;
+  --color-bg: #f8f6ff;
+  --color-surface: #ffffff;
+  --color-soft: #ece6fe;
+  --color-line: #d9cff4;
+  --color-ink: #17121f;
+  --color-muted: #5b5370;
+  --color-suave: #5b5370;
+  --color-roxo: #6a3bdf;
 
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), var(--font-geist-sans), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-gabarito), var(--font-figtree), system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --mascote: #784aeb;
+  /* Superfícies grandes: iguais ao corpo de dia, roxo profundo à noite. */
+  --chao: var(--mascote);
+  --creme: #fffdf0;
+  --traco: #17121f;
+  --sair: cubic-bezier(0.16, 1, 0.3, 1);
+  --mola: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --color-bg: #120d1c;
+  --color-surface: #1d162b;
+  --color-soft: #2c2144;
+  --color-line: #3b2f57;
+  --color-ink: #f5f1ff;
+  --color-muted: #b7adcc;
+  --color-suave: #b7adcc;
+  --color-roxo: #b79cff;
+  --chao: #2a1560;
 }
 
 html {
-  color-scheme: dark;
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
-
 body {
   background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
-
+::selection {
+  background: var(--mascote);
+  color: white;
+}
 pre {
   scrollbar-width: thin;
   scrollbar-color: var(--color-line) transparent;
 }
 
-::selection {
-  background: var(--color-violet);
-  color: white;
-}
-
-/* Brilho roxo de fundo, atrás do hero. */
-.glow {
-  background:
-    radial-gradient(60% 50% at 70% 20%, rgb(139 92 246 / 0.18), transparent 70%),
-    radial-gradient(40% 40% at 10% 60%, rgb(61 13 145 / 0.25), transparent 70%);
-}
-
-:root {
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-/* ------------------------------------------------------------------ */
-/* Botões                                                              */
-/* ------------------------------------------------------------------ */
-.btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  transition:
-    transform 0.4s var(--ease-out),
-    box-shadow 0.4s var(--ease-out),
-    border-color 0.4s var(--ease-out),
-    color 0.4s var(--ease-out);
-}
-.btn-md {
-  padding: 0.95rem 1.4rem;
-}
-.btn-sm {
-  padding: 0.5rem 0.85rem;
-  font-size: 0.7rem;
-}
-.btn:focus-visible {
-  outline: 2px solid var(--color-violet);
+.foco:focus-visible {
+  outline: 3px solid var(--color-roxo);
   outline-offset: 3px;
 }
-.btn:active {
-  transform: scale(0.96);
+.link {
+  color: var(--color-roxo);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  border-radius: 0.25rem;
+}
+.link:hover {
+  text-decoration-color: currentColor;
 }
 
-/* Texto que rola: a cópia em data-text sobe no lugar do original. */
-.btn-label {
-  position: relative;
-  display: inline-block;
-  overflow: hidden;
-  line-height: 1.25;
+/* Superfície roxa: o corpo do mascote vira chão. */
+.no-roxo {
+  --color-suave: #f3edff;
+  background: var(--chao);
+  color: white;
 }
-.btn-label > span,
-.btn-label::after {
-  display: block;
-  transition: transform 0.5s var(--ease-out);
+.no-roxo > .foco:focus-visible,
+.no-roxo .btn:focus-visible,
+.no-roxo a.foco:focus-visible {
+  outline-color: var(--creme);
 }
-.btn-label::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  transform: translateY(110%);
-}
-.btn:hover .btn-label[data-text] > span {
-  transform: translateY(-110%);
-}
-.btn:hover .btn-label::after {
-  transform: translateY(0);
+.no-roxo .card .btn:focus-visible {
+  outline-color: var(--color-roxo);
 }
 
+/* ------------------------------ Botões ------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.45s var(--mola),
+    background-color 0.2s;
+}
+.btn-md {
+  min-height: 3.25rem;
+  padding: 0 1.6rem;
+  font-size: 1.0625rem;
+}
+.btn-sm {
+  min-height: 2.75rem;
+  padding: 0 1.15rem;
+  font-size: 0.9375rem;
+}
+.btn-cheio {
+  background: var(--color-ink);
+  color: var(--color-bg);
+}
+.btn-leve {
+  background: var(--color-soft);
+  color: var(--color-ink);
+}
+.bg-soft .btn-leve {
+  background: var(--color-surface);
+}
+.btn-claro {
+  background: var(--creme);
+  color: var(--traco);
+}
 .btn-arrow {
-  width: 1.05em;
-  height: 1.05em;
+  width: 1.15em;
+  height: 1.15em;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: transform 0.5s var(--ease-out);
+  transition: transform 0.45s var(--mola);
 }
-.btn:hover .btn-arrow-right {
-  transform: translateX(4px);
+/* Amassa como o mascote: mais largo e baixo ao apertar, estica ao passar. */
+@media (hover: hover) {
+  .btn:hover {
+    transform: scale(1.03, 1.05);
+  }
+  .btn:hover .btn-arrow-down {
+    transform: translateY(3px);
+  }
+  .btn:hover .btn-arrow-out {
+    transform: translate(2px, -2px);
+  }
 }
-.btn:hover .btn-arrow-down {
-  transform: translateY(3px);
-}
-.btn:hover .btn-arrow-out {
-  transform: translate(3px, -3px);
-}
-
-/* Primário: gradiente roxo com brilho passando. */
-.btn-primary {
-  color: white;
-  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-  box-shadow:
-    0 0 0 1px rgb(196 181 253 / 0.25) inset,
-    0 10px 30px -12px rgb(139 92 246 / 0.7);
-}
-.btn-primary::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
-  transform: translateX(-120%);
-  transition: transform 0.8s var(--ease-out);
-}
-.btn-primary:hover {
-  box-shadow:
-    0 0 0 1px rgb(196 181 253 / 0.4) inset,
-    0 16px 40px -10px rgb(139 92 246 / 0.9);
-}
-.btn-primary:hover::before {
-  transform: translateX(120%);
-}
-
-/* Contorno: o fundo sobe de baixo como um líquido. */
-.btn-outline {
-  color: var(--color-ink);
-  border: 1px solid var(--color-line);
-}
-.btn-outline::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--color-surface-2);
-  border-radius: inherit;
-  transform: translateY(101%);
-  transition: transform 0.5s var(--ease-out);
-}
-.btn-outline:hover {
-  border-color: rgb(139 92 246 / 0.7);
-}
-.btn-outline:hover::before {
-  transform: translateY(0);
-}
-
-/* ------------------------------------------------------------------ */
-/* Header                                                              */
-/* ------------------------------------------------------------------ */
-.site-header {
-  transition:
-    background-color 0.4s var(--ease-out),
-    border-color 0.4s var(--ease-out);
-}
-.site-header > div {
-  transition: height 0.4s var(--ease-out);
-}
-:root[data-scrolled] .site-header {
-  background-color: rgb(9 7 15 / 0.85);
-  border-color: var(--color-line);
-}
-:root[data-scrolled] .site-header > div {
-  height: 3.5rem;
+.btn:active {
+  transform: scale(1.04, 0.92);
+  transition-duration: 0.1s;
 }
 
 .nav-link {
-  position: relative;
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
 }
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0.75rem;
-  right: 0.75rem;
-  bottom: 0.3rem;
-  height: 1px;
-  background: var(--color-lilac);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.45s var(--ease-out);
-}
-.nav-link:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+.nav-link:hover {
+  background: var(--color-soft);
+  color: var(--color-ink);
 }
 
-/* Logo gira a fita de leve no hover. */
-.logo-link svg {
-  transition: transform 0.7s var(--ease-spring);
+.botao-tema {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: 0.25rem;
+  border-radius: 999px;
+  background: var(--color-soft);
+  color: var(--color-ink);
+  cursor: pointer;
 }
-.logo-link:hover svg {
-  transform: rotate(-8deg) scale(1.08);
+.tema-olho {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.25s var(--sair);
 }
-
-/* ------------------------------------------------------------------ */
-/* Hero                                                                */
-/* ------------------------------------------------------------------ */
-.hero-blob {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(80px);
-  pointer-events: none;
-  animation: drift 18s ease-in-out infinite alternate;
-}
-@keyframes drift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(6%, -8%, 0) scale(1.12);
-  }
-  100% {
-    transform: translate3d(-6%, 6%, 0) scale(0.95);
-  }
-}
-
-/* Grade sutil que desaparece nas bordas. */
-.hero-grid {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(70% 60% at 50% 40%, black, transparent);
-}
-
-/* Luz que segue o cursor (posição vem de components/effects.tsx). */
-.spotlight::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+.tema-sono {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
   opacity: 0;
-  background: radial-gradient(
-    var(--spot-size, 420px) circle at var(--mx, 50%) var(--my, 50%),
-    rgb(139 92 246 / var(--spot-alpha, 0.14)),
-    transparent 70%
-  );
-  transition: opacity 0.5s var(--ease-out);
+  transition: opacity 0.15s;
 }
-.spotlight:hover::after {
+:root[data-tema="escuro"] .tema-olho {
+  transform: scaleY(0);
+}
+:root[data-tema="escuro"] .tema-sono {
   opacity: 1;
 }
 
-/* Título: palavras sobem uma a uma. */
-.word {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+/* ------------------------------ Mascote ----------------------------- */
+.mascote {
+  display: block;
+  height: auto;
+  overflow: visible;
+  --ox: 0;
+  --oy: 0;
+  --m-corpo: var(--mascote);
+  --m-olho: var(--creme);
+  --m-traco: var(--traco);
 }
-.word > span {
-  display: inline-block;
-  transform: translateY(105%);
-  animation: word-in 0.9s var(--ease-out) forwards;
-  animation-delay: calc(var(--i) * 70ms + 100ms);
+.mascote[data-tom="claro"] {
+  --m-corpo: var(--creme);
+  --m-olho: var(--mascote);
 }
-@keyframes word-in {
-  to {
-    transform: none;
-  }
+.m-corpo {
+  fill: var(--m-corpo);
 }
-
-/* Moldura do vídeo com borda em gradiente girando. */
-.video-frame {
-  position: relative;
-  border-radius: 1.6rem;
-  padding: 1px;
-  background: conic-gradient(
-    from var(--angle, 0deg),
-    rgb(139 92 246 / 0.1),
-    rgb(196 181 253 / 0.8),
-    rgb(139 92 246 / 0.1) 40%,
-    rgb(139 92 246 / 0.1)
-  );
-  animation: spin-border 6s linear infinite;
+.m-tudo {
+  transform-origin: 100px 186px;
 }
-@property --angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
+.m-rosto {
+  transform: translate(calc(var(--ox) * 5px), calc(var(--oy) * 4px));
+  transition: transform 0.25s var(--sair);
 }
-@keyframes spin-border {
-  to {
-    --angle: 360deg;
-  }
+.m-mini .m-rosto {
+  scale: 1.32;
+  transform-origin: 100px 122px;
 }
-
-/* ------------------------------------------------------------------ */
-/* Anel HUD do hero (components/hud-ring.tsx)                          */
-/* ------------------------------------------------------------------ */
-.hud-ticks,
-.hud-label,
-.hud-inner {
-  transform-origin: 250px 250px;
+.m-olhos {
+  transform: translate(calc(var(--ox) * 4px), calc(var(--oy) * 4px));
+  transition: transform 0.2s var(--sair);
 }
-.hud-ticks {
-  animation: hud-spin 60s linear infinite;
+.m-olho {
+  fill: var(--m-olho);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.16s ease-out;
 }
-.hud-label {
-  animation: hud-spin 90s linear infinite reverse;
+.m-traco path {
+  fill: none;
+  stroke: var(--m-traco);
+  stroke-width: 6;
+  stroke-linecap: round;
 }
-.hud-inner {
-  animation: hud-spin 40s linear infinite;
+.m-boca-feliz {
+  fill: var(--m-traco);
 }
-.hud-arcs {
-  transform-origin: 250px 250px;
-  animation: hud-spin 120s linear infinite reverse;
-}
-.hud-arc {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  filter: drop-shadow(0 0 6px rgb(139 92 246 / 0.6));
-  animation: hud-draw 1.6s var(--ease-out) forwards;
-  animation-delay: calc(400ms + var(--i) * 180ms);
-}
-@keyframes hud-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes hud-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-/* Indicador "rolar" com seta descendo. */
-.scroll-cue svg {
-  animation: cue 1.8s var(--ease-out) infinite;
-}
-@keyframes cue {
-  0% {
-    transform: translateY(-3px);
-    opacity: 0;
-  }
-  40% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(6px);
-    opacity: 0;
-  }
-}
-
-/* Janela de app em volta dos projetos (estilo 21st.dev). */
-.app-window {
-  background:
-    linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
-    linear-gradient(160deg, rgb(196 181 253 / 0.35), rgb(38 30 58 / 0.6) 40%, rgb(38 30 58 / 0.6)) border-box;
-  border: 1px solid transparent;
-}
-
-/* ------------------------------------------------------------------ */
-/* Cards                                                               */
-/* ------------------------------------------------------------------ */
-.card {
-  position: relative;
-  transition:
-    transform 0.5s var(--ease-out),
-    border-color 0.5s var(--ease-out),
-    box-shadow 0.5s var(--ease-out);
-}
-.card:hover {
-  transform: translateY(-6px);
-  border-color: rgb(139 92 246 / 0.55);
-  box-shadow: 0 24px 60px -28px rgb(139 92 246 / 0.6);
-}
-
-/* ------------------------------------------------------------------ */
-/* Reveal ao rolar                                                     */
-/* ------------------------------------------------------------------ */
-[data-reveal] {
+.m-arco,
+.m-sobrancelha,
+.m-boca {
   opacity: 0;
-  transform: translate3d(0, 28px, 0);
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.8);
   transition:
-    opacity 0.9s var(--ease-out) var(--d, 0s),
-    transform 0.9s var(--ease-out) var(--d, 0s);
+    opacity 0.12s,
+    transform 0.35s var(--mola);
 }
-[data-reveal].is-visible {
+[data-humor="neutro"] .m-boca-neutro,
+[data-humor="pensando"] .m-boca-pensando,
+[data-humor="pensando"] .m-sobrancelha,
+[data-humor="piscadela"] .m-boca-piscadela,
+[data-humor="piscadela"] .m-arco-d,
+[data-humor="feliz"] .m-boca-feliz,
+[data-humor="feliz"] .m-arco {
   opacity: 1;
   transform: none;
 }
+[data-humor="feliz"] .m-olho,
+[data-humor="piscadela"] .m-olho-d,
+.m-piscando .m-olho {
+  transform: scaleY(0);
+}
+[data-humor="pensando"] .m-olho-e {
+  transform: translateY(2px) scaleY(0.86);
+}
+[data-humor="pensando"] .m-olho-d {
+  transform: translateY(-6px);
+}
+.m-piscando .m-olho {
+  transition-duration: 0.07s;
+}
 
-/* Entrada suave dos blocos ao carregar. */
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
+/* Pensando enquanto espera algo de verdade: olha para um lado e para o outro. */
+.m-espera .m-rosto {
+  animation: procurar 2.4s ease-in-out infinite;
+}
+@keyframes procurar {
+  0%,
+  100% {
+    transform: translate(-5px, 0);
   }
-  to {
-    opacity: 1;
+  50% {
+    transform: translate(6px, -3px);
+  }
+}
+.m-pulo .m-tudo {
+  animation: pulo 0.7s var(--sair);
+}
+@keyframes pulo {
+  0% {
+    transform: none;
+  }
+  18% {
+    transform: scale(1.07, 0.88);
+  }
+  45% {
+    transform: scale(0.95, 1.08);
+  }
+  70% {
+    transform: scale(1.03, 0.97);
+  }
+  100% {
     transform: none;
   }
 }
 
-.rise {
-  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* ------------------------------ Topo -------------------------------- */
+.chao {
+  position: relative;
+  isolation: isolate;
+}
+/* Colina larga na mesma cor do corpo: o queixo do mascote se funde nela. */
+.chao::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -1px;
+  width: max(150vw, 60rem);
+  height: clamp(3.5rem, 9svh, 6rem);
+  translate: -50% 0;
+  background: var(--mascote);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  pointer-events: none;
+}
+/* À noite os projetos começam no roxo da colina, sem emenda, e escurecem com a rolagem
+   depois que ela sai da tela. Sem suporte ou com movimento reduzido, ficam no roxo da colina. */
+@property --chao {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #784aeb;
+}
+:root[data-tema="escuro"] #projetos {
+  --chao: var(--mascote);
+}
+@supports (animation-timeline: view()) {
+  :root[data-tema="escuro"] .anoitece {
+    animation: anoitecer linear both;
+    animation-timeline: view();
+    animation-range: contain 0% contain 10%;
+  }
+}
+@keyframes anoitecer {
+  to {
+    --chao: #2a1560;
+  }
+}
+
+.cutucar {
+  display: block;
+  width: clamp(11.5rem, min(60vw, 40svh), 26rem);
+  margin: 0 auto -1px;
+  border-radius: 45% 45% 0 0;
+  cursor: pointer;
+  animation: brotar 0.9s var(--mola) both;
+  transform-origin: bottom;
+}
+@keyframes brotar {
+  from {
+    transform: translateY(45%) scale(1.1, 0.7);
+  }
+}
+
+/* ------------------------------ Seções ------------------------------ */
+.card {
+  transition: transform 0.5s var(--mola);
+}
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-6px);
+  }
+}
+.principio {
+  border-radius: 1.75rem;
+  padding: 1.1rem 1.25rem;
+  transition: background-color 0.25s;
+}
+.principio:hover {
+  background: var(--color-surface);
+}
+
+/* A coluna do título cobre os cards que passam por baixo dela. */
+.esteira-intro {
+  background: var(--chao);
+}
+.esteira-intro::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: calc(100% - 1px);
+  width: 4rem;
+  background: linear-gradient(90deg, var(--chao), transparent);
+  pointer-events: none;
+}
+
+[data-reveal] {
+  transition:
+    opacity 0.6s var(--sair),
+    transform 0.8s var(--sair);
+}
+.a-revelar {
+  opacity: 0;
+  transform: translateY(24px);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .rise,
-  .word > span,
-  .hero-blob,
-  .video-frame,
-  .hud-ticks,
-  .hud-label,
-  .hud-inner,
-  .hud-arcs,
-  .scroll-cue svg {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
-  .hud-arc {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-  .word > span {
-    transform: none;
-  }
-  [data-reveal] {
-    opacity: 1;
-    transform: none;
-  }
-  .btn,
-  .card,
-  .btn-label > span,
-  .btn-label::after,
-  .btn::before {
-    transition: none;
-  }
+  .btn:hover,
+  .btn:active,
   .card:hover {
     transform: none;
   }
-}
-
-/* ------------------------------------------------------------------ */
-/* Esteira de projetos (ScrollTide, esteira do SELENE)                 */
-/* ------------------------------------------------------------------ */
-/* A coluna do título cobre os cards que passam por baixo dela; o degradê fica só na borda. */
-.esteira-intro {
-  background: var(--color-bg);
-}
-.esteira-intro::after {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  left: 100%;
-  width: 5rem;
-  background: linear-gradient(90deg, var(--color-bg), transparent);
-  pointer-events: none;
 }
